@@ -1,0 +1,31 @@
+{
+  "slug": "checkout",
+  "title": "Checkout release gate",
+  "role": "Product Analytics",
+  "question": "Does a faster checkout lift conversion enough to justify a wider rollout?",
+  "method": "A/B testing · Confidence intervals",
+  "axis": "Users per arm",
+  "unit": " users",
+  "levels": [
+    500,
+    1000,
+    2000,
+    3000,
+    5000,
+    8000,
+    12000,
+    16000,
+    20000
+  ],
+  "default": 8,
+  "metrics": [
+    "Lift (pp)",
+    "Lower 95% (pp)",
+    "Upper 95% (pp)"
+  ],
+  "how": "Simulate independent control and treatment users with 12% and 13.3% conversion probabilities. Compare absolute lift and a two-sided normal interval at increasing sample sizes. Only the final 20,000 per arm is a planned decision point.",
+  "use": "Ship only if the final lower bound clears 0.3 percentage points and a separate refund guardrail passes. Earlier points illustrate volatility and cannot authorize early stopping.",
+  "limit": "The sample has independent users and fixed allocation. No refund events were simulated, so the launch remains conditional. Repeated significance checks would inflate false positives.",
+  "featured": true,
+  "finding": "After 20,000 users per arm, conversion rose by 1.28 percentage points. The 95% interval runs from 0.63 to 1.93 points, clearing the 0.3-point hurdle."
+}

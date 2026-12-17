@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1115">
+<title>Decision Lab — Raj Singh</title>
+<meta name="description" content="An interactive portfolio of 16 experiments in analytics, machine learning, product and supply chains by Raj Singh.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="./"><svg width="32" height="34" viewBox="0 0 32 34" aria-hidden="true"><path fill="#beff66" d="M0 9 16 0l16 9-8 4.5-8-4.4-8 4.4 16 9L16 27 0 18zM0 22l16 9 16-9v5L16 36 0 27zM32 13l-12 7-4-2.5 16-9z"/></svg> Raj Singh</a><a href="#work">Projects</a><a href="https://github.com/rajsing13555/project/tree/main/decision-lab">GitHub</a></nav></header>
+<main>
+<section class="wrap hero">
+<div class="intro">
+<div class="kicker">Analytics portfolio</div>
+<h1>Decision Lab<span>.</span></h1>
+<p>Sixteen experiments in data, AI and product strategy. Change an assumption and see what happens to the decision.</p>
+<div class="actions"><a class="btn" href="#work">Explore projects</a><button id="openDispatch">View routing study</button></div>
+</div>
+<article class="sim">
+<div class="split"><strong>Dispatch under disruption</strong><small>Simulation</small></div>
+<div id="network"></div>
+<label for="loss" class="split">Hub C capacity loss <output id="percent"></output></label>
+<input id="loss" type="range" min="0" max="9" value="4" step="1">
+<div class="stats" id="totals" aria-live="polite"></div>
+</article>
+</section>
+<div class="shelf" id="work"><section class="wrap">
+<div class="listHead"><h2>Project explorer</h2><div class="filters"><button class="tabs" id="all" aria-pressed="true">All 16</button><button class="tabs" id="top" aria-pressed="false">Featured 5</button><select id="role" aria-label="Filter by field"><option value="">All fields</option></select></div></div>
+<div id="projects"></div>
+</section></div>
+</main>
+<footer class="wrap"><span>Raj Singh &nbsp; / &nbsp; Decision Lab</span><span>Simulations, curated examples and a public digit dataset.</span></footer>
+<dialog id="panel" aria-labelledby="title">
+<div class="bar"><span class="kicker" id="field"></span><button id="close" aria-label="Close project">×</button></div>
+<div class="detail">
+<h2 id="title"></h2><p id="question"></p>
+<div class="stats" id="readouts"></div>
+<div id="plot"></div>
+<label for="scenario" class="split"><span id="axis"></span><output id="level"></output></label>
+<input id="scenario" type="range" min="0" value="0" step="1">
+<div id="note"></div>
+<div id="content"></div>
+<div class="actions"><a class="btn" id="source">Project on GitHub</a><a id="download" class="secondary">Download CSV</a></div>
+</div></dialog>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body></html>

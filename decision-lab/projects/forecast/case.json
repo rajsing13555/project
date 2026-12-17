@@ -1,0 +1,32 @@
+{
+  "slug": "forecast",
+  "title": "Demand forecast intervals",
+  "role": "Data Science",
+  "question": "How wide should the demand range be for a replenishment planner?",
+  "method": "Split conformal prediction · Backtesting",
+  "axis": "Target coverage",
+  "unit": "%",
+  "levels": [
+    50,
+    60,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    98,
+    99
+  ],
+  "default": 6,
+  "metrics": [
+    "Observed coverage (%)",
+    "Mean interval width",
+    "Median absolute error"
+  ],
+  "how": "Fit a trend and weekday regression on the first 360 days. Calibrate symmetric residual bands on 180 later days and evaluate coverage on the final 180 days after demand volatility increases.",
+  "use": "Monitor the gap between requested and observed coverage. Recalibrate on recent errors before ordering against the upper bound.",
+  "limit": "The volatility shift breaks exchangeability. The experiment demonstrates why a nominal coverage level can fail under drift. Width and error are in units of demand.",
+  "featured": false,
+  "finding": "The 90% prediction interval covers only 75.6% of the later observations. A volatility shift leaves the original calibration too narrow."
+}

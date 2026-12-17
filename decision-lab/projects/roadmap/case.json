@@ -1,0 +1,33 @@
+{
+  "slug": "roadmap",
+  "title": "A roadmap with hard limits",
+  "role": "Product Management",
+  "question": "Which features fit a release when engineering time and design capacity are scarce?",
+  "method": "Portfolio optimization · RICE",
+  "axis": "Engineering weeks",
+  "unit": " weeks",
+  "levels": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24
+  ],
+  "default": 5,
+  "metrics": [
+    "Optimized impact",
+    "Greedy impact",
+    "Design days"
+  ],
+  "how": "Score features by reach × impact × confidence. Enumerate valid bundles under an engineering budget, twelve design days and prerequisite rules. Compare with a greedy RICE ranking using engineering effort.",
+  "use": "Start with an achievable bundle. Instrument completion and failed attempts before launch. Retire a low-confidence idea if usability tests contradict its expected impact.",
+  "limit": "The scores are planning assumptions. Adding reach across features double-counts some customers. Design days and impact points use different units.",
+  "featured": true,
+  "finding": "With 14 engineering weeks, selecting features together yields 475 more impact points than greedy ranking. After 20 weeks, the design limit blocks further gains."
+}

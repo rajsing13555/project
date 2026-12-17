@@ -1,0 +1,34 @@
+{
+  "slug": "cohorts",
+  "title": "Retention without censoring bias",
+  "role": "Product Analytics",
+  "question": "How much does counting immature cohorts understate repeat activity?",
+  "method": "SQLite · Cohort retention",
+  "axis": "Weeks since signup",
+  "unit": " weeks",
+  "levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "default": 5,
+  "metrics": [
+    "Eligible retention (%)",
+    "Naive retention (%)",
+    "Eligible users"
+  ],
+  "how": "Create 6,000 accounts across sixteen weeks with duplicate sessions. Count distinct active users at each age. Compare a denominator restricted to observable accounts with one that includes recent signups.",
+  "use": "Add an eligibility flag to the retention dashboard. Publish the number of mature users beside each rate and audit cohort mix before diagnosing a decline.",
+  "limit": "Retention means any activity during the exact target week. The observation window ends at week 15. Equal age does not control for changes in acquisition quality.",
+  "featured": false,
+  "finding": "At week six, 29.98% of eligible users return. Counting all signups reports only 18.53% because 2,291 users have not had six weeks to return."
+}

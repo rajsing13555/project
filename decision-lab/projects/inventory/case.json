@@ -1,0 +1,32 @@
+{
+  "slug": "inventory",
+  "title": "Inventory shock simulator",
+  "role": "Logistics & Supply Chain",
+  "question": "How much safety stock is worth carrying when supplier lead times vary?",
+  "method": "Inventory simulation · Lost sales",
+  "axis": "Buffer demand",
+  "unit": " days",
+  "levels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "default": 2,
+  "metrics": [
+    "Total cost (₹)",
+    "Fill rate (%)",
+    "Lost units"
+  ],
+  "how": "Replay 100 one-year demand paths with random two-to-six-day lead times. Order each evening up to four days of expected demand plus a buffer, including stock in transit. Charge ₹2 per unit held overnight and ₹45 per unit lost.",
+  "use": "Compare the lowest-cost buffer with the smallest one meeting a 98% fill target. Confirm the working-capital limit with procurement before changing reorder rules.",
+  "limit": "Demand is Poisson at 40 units a day. Lost customers never backorder. All paths start with their target on hand. Unreceived final orders carry no terminal charge.",
+  "featured": false,
+  "finding": "Adding a second buffer day raises the fill rate from 95.75% to 99.49% for about ₹219 more per year per store. A third day adds over ₹25,000 in annual cost."
+}

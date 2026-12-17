@@ -1,0 +1,11 @@
+Lost hub capacity (%),Optimized cost (₹),Greedy cost (₹),Unfilled units,Plan
+0,13885.0,13885.0,0.0,"Units sent by hubs A, B and C: 450, 115, 420"
+10,14053.0,14053.0,0.0,"Units sent by hubs A, B and C: 450, 157, 378"
+20,14261.0,14289.0,0.0,"Units sent by hubs A, B and C: 450, 199, 336"
+30,14849.0,15171.0,0.0,"Units sent by hubs A, B and C: 450, 241, 294"
+40,15437.0,16053.0,0.0,"Units sent by hubs A, B and C: 450, 283, 252"
+50,16025.0,16935.0,0.0,"Units sent by hubs A, B and C: 450, 325, 210"
+60,16613.0,17768.0,0.0,"Units sent by hubs A, B and C: 450, 367, 168"
+70,19659.0,20541.0,19.0,"Units sent by hubs A, B and C: 450, 390, 126"
+80,25371.0,25959.0,61.0,"Units sent by hubs A, B and C: 450, 390, 84"
+90,31083.0,31377.0,103.0,"Units sent by hubs A, B and C: 450, 390, 42"

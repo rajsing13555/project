@@ -1,0 +1,31 @@
+{
+  "slug": "signals",
+  "title": "Demand anomaly radar",
+  "role": "Data Analysis",
+  "question": "How sensitive should an operations alert be to unusual daily orders?",
+  "method": "Robust statistics · Weekly seasonality",
+  "axis": "Alert threshold",
+  "unit": " MAD",
+  "levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "default": 3,
+  "metrics": [
+    "Detected shocks",
+    "False alarms",
+    "Missed shocks"
+  ],
+  "how": "Inject twelve disruptions into a 364-day order stream with weekday effects. Score each day against the previous eight matching weekdays using a median and scaled median absolute deviation.",
+  "use": "Choose a threshold that fits the review queue. Check whether campaign launches explain spikes before escalating to operations.",
+  "limit": "Only the injected anomalies count as truth. The history contains shocks, so thresholds should be reassessed after a structural demand change.",
+  "featured": false,
+  "finding": "At four scaled deviations, the detector catches nine of twelve disruptions and generates 15 false alarms. Raising the threshold to nine eliminates false alarms but misses eight shocks."
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "delays",
+  "title": "Late delivery triage",
+  "role": "Machine Learning",
+  "question": "Which parcels deserve intervention before they miss a delivery promise?",
+  "method": "Gradient boosting · Temporal holdout",
+  "axis": "Review budget",
+  "unit": "%",
+  "levels": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50
+  ],
+  "default": 3,
+  "metrics": [
+    "Model recall (%)",
+    "Distance recall (%)",
+    "Model precision (%)"
+  ],
+  "how": "Fit a classifier to 18,000 shipments using only order-time distance, load, rain forecast and dispatch hour. Rank a later 6,000 shipments after a congestion shift. Compare with longest-distance-first screening.",
+  "use": "At the dispatch team’s daily capacity, compare recall with precision. Validate interventions separately because identifying risk does not establish that a late delivery can be prevented.",
+  "limit": "The risk function is simulated. Weather input represents a forecast available at booking. Carrier changes and real operational delays are absent.",
+  "featured": false,
+  "finding": "Reviewing the top 20% by model score captures 51.3% of delays. Reviewing the longest routes captures 32.2% at the same workload."
+}

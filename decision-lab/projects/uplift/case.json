@@ -1,0 +1,32 @@
+{
+  "slug": "uplift",
+  "title": "Who benefits from a coupon?",
+  "role": "Data Science",
+  "question": "Can a retailer spend less by targeting incremental buyers instead of likely buyers?",
+  "method": "Causal inference · T-learner",
+  "axis": "Customers targeted",
+  "unit": "%",
+  "levels": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50
+  ],
+  "default": 3,
+  "metrics": [
+    "Uplift policy (₹)",
+    "Propensity policy (₹)",
+    "Random policy (₹)"
+  ],
+  "how": "Randomize coupon exposure among 60,000 customers. Train separate purchase models by treatment on 40,000 rows. On untouched customers, estimate incremental margin using inverse probability weighting against no offer. A purchase earns ₹300 before a ₹60 coupon.",
+  "use": "Compare targeted policies at equal reach. Require an independent randomized pilot and uncertainty estimates before spending on the best observed segment.",
+  "limit": "The synthetic response curve rewards mid-intent buyers. Exposure probability is known and constant. Reusing this holdout for budget selection makes the apparent optimum optimistic.",
+  "featured": true,
+  "finding": "At 20% reach, the uplift model estimates ₹294,240 in incremental margin versus ₹7,680 for targeting likely buyers. The estimate peaks at 35% reach in this sample."
+}

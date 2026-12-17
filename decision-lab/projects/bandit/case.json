@@ -1,0 +1,32 @@
+{
+  "slug": "bandit",
+  "title": "Discovery versus conversion",
+  "role": "Artificial Intelligence",
+  "question": "When a shopper’s preferences change, how quickly should a recommender forget?",
+  "method": "Thompson sampling · Online learning",
+  "axis": "Daily history retained",
+  "unit": "%",
+  "levels": [
+    50,
+    60,
+    70,
+    80,
+    85,
+    90,
+    95,
+    98,
+    99,
+    100
+  ],
+  "default": 7,
+  "metrics": [
+    "Adaptive clicks",
+    "Static clicks",
+    "Oracle clicks"
+  ],
+  "how": "Simulate three product placements over 120 days and 250 independent stores. Swap the strongest category halfway through. Compare discounted beta posteriors against a fixed first-slot rule and the expected reward of an informed oracle.",
+  "use": "Track how quickly the policy recovers after the switch. Require minimum exposure and a stable holdout before testing with customers.",
+  "limit": "Rewards are independent Bernoulli draws and the shift is abrupt. The oracle is an expected upper benchmark. Real shoppers produce delayed, correlated feedback.",
+  "featured": false,
+  "finding": "Retaining 98% of history each day earns 21.64 clicks per store over 120 days versus 18.62 for a fixed placement. Keeping all history slows adaptation."
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "vision",
+  "title": "Parcel label recognition",
+  "role": "Machine Learning",
+  "question": "How does sensor noise affect an automated digit reader?",
+  "method": "Image classification · Robustness testing",
+  "axis": "Noise standard deviation",
+  "unit": " intensity units",
+  "levels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "default": 3,
+  "metrics": [
+    "SVM accuracy (%)",
+    "Linear accuracy (%)",
+    "SVM macro F1 (%)"
+  ],
+  "how": "Train an RBF support vector machine and logistic regression on clean handwritten digits. Add identical Gaussian noise to the same stratified test images at every level. Clip intensity to the original 0–16 range.",
+  "use": "Measure failure under realistic blur and rescan low-quality labels before dispatch. Compare multiple digits together before reading full parcel identifiers.",
+  "limit": "Uses scikit-learn’s bundled UCI Optical Recognition of Handwritten Digits sample. Handwritten digits are a proxy for parcel labels. Noise is in intensity units, not image dimensions.",
+  "featured": false,
+  "finding": "The SVM recognizes 99.1% of clean test digits, falling to 64.3% at the highest noise level. The simpler linear model edges ahead at that extreme."
+}

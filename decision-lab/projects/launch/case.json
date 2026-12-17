@@ -1,0 +1,32 @@
+{
+  "slug": "launch",
+  "title": "Same-day delivery pilot",
+  "role": "Product Management",
+  "question": "What adoption level makes a premium delivery option viable?",
+  "method": "Unit economics · Monte Carlo",
+  "axis": "Eligible users adopting",
+  "unit": "%",
+  "levels": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20
+  ],
+  "default": 4,
+  "metrics": [
+    "Median profit (₹)",
+    "10th percentile (₹)",
+    "Profitable trials (%)"
+  ],
+  "how": "Model a monthly pilot with 20,000 eligible customers, a ₹99 fee and ₹48,000 fixed operating cost. Sample fulfillment cost, cannibalization and repeat usage across 4,000 scenarios.",
+  "use": "Pilot in one delivery zone only after the downside case covers fixed cost. Track repeat orders, on-time delivery and support contacts with a holdout zone.",
+  "limit": "Adoption is a scenario input. Unit costs and substitution are independent assumptions. The model excludes peak-hour capacity and changes to base-product retention.",
+  "featured": false,
+  "finding": "At 6% adoption, median monthly profit is positive while the downside case loses ₹18,626. At 10%, even the tenth percentile is just above break-even."
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "margin",
+  "title": "Returns and hidden losses",
+  "role": "Data Analysis",
+  "question": "Which sales channel loses its margin first as returns rise?",
+  "method": "SQLite · Contribution analysis",
+  "axis": "Extra return risk",
+  "unit": " pp",
+  "levels": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20
+  ],
+  "default": 7,
+  "metrics": [
+    "Direct margin (%)",
+    "Marketplace margin (%)",
+    "Partner margin (%)"
+  ],
+  "how": "Build a 25,000-order SQLite ledger. Reverse revenue and product cost on returns while retaining shipping and reverse logistics. Divide each channel’s contribution by its original booked sales.",
+  "use": "Audit channel fees and returns before shifting ad spend. Use incremental margin per acquisition to compare expansion options.",
+  "limit": "Inventory is fully recoverable and all fees are reversed on returns. Fixed overhead, taxes and acquisition costs are excluded.",
+  "featured": false,
+  "finding": "Marketplace contribution turns negative at a 14-point return shock. Direct sales still retain a 15.7% margin in that scenario."
+}

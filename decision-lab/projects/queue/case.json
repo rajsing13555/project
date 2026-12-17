@@ -1,0 +1,32 @@
+{
+  "slug": "queue",
+  "title": "Service desk capacity",
+  "role": "Business Analysis",
+  "question": "How many agents will keep the support queue inside a ten-minute promise?",
+  "method": "Discrete-event simulation · SLA",
+  "axis": "Agents on shift",
+  "unit": " agents",
+  "levels": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "default": 4,
+  "metrics": [
+    "SLA met (%)",
+    "90th percentile wait (min)",
+    "Daily cost (₹)"
+  ],
+  "how": "Replay the same 80 synthetic eight-hour shifts under each staffing plan. Route each arrival to the earliest available agent. Count a success when waiting time is at most ten minutes.",
+  "use": "Replace a fixed roster with a pilot at the smallest headcount meeting 95% service. Operations owns the roster and should monitor overtime as a second acceptance criterion.",
+  "limit": "Arrivals are Poisson and service is lognormal. Shifts begin empty. The fixed wage estimate excludes overtime, breaks and abandoned calls.",
+  "featured": false,
+  "finding": "Seven agents meet the ten-minute target for 99.1% of arrivals. Six agents reach 88.0%, saving ₹1,250 in daily wages but missing the service goal."
+}

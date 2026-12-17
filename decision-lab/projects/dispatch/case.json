@@ -1,0 +1,32 @@
+{
+  "slug": "dispatch",
+  "title": "Dispatch under disruption",
+  "role": "Logistics & Supply Chain",
+  "question": "How should three warehouses reroute orders when the cheapest hub loses capacity?",
+  "method": "Linear programming · Network flows",
+  "axis": "Lost hub capacity",
+  "unit": "%",
+  "levels": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90
+  ],
+  "default": 4,
+  "metrics": [
+    "Optimized cost (₹)",
+    "Greedy cost (₹)",
+    "Unfilled units"
+  ],
+  "how": "A dispatcher serves five markets from three hubs. Compare a minimum-cost flow plan with a cheapest-lane-first allocator. Both pay ₹150 for each missing unit and face the same capacity loss.",
+  "use": "Reserve backup capacity where the optimized cost curve steepens. Compare the penalty with contractual service credits before authorizing overflow.",
+  "limit": "Freight rates are per unit. The model ignores fixed truck costs and travel time. Fractional flows would need rounding for pallet-sized orders.",
+  "featured": true,
+  "finding": "At 40% capacity loss, optimization saves ₹616 over cheapest-lane-first routing and fills all 985 units. At 70% loss, even the optimal plan leaves 19 units unfilled."
+}

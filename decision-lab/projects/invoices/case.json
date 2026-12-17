@@ -1,0 +1,31 @@
+{
+  "slug": "invoices",
+  "title": "Invoice matching controls",
+  "role": "Business Analysis",
+  "question": "How much variance can automated invoice matching safely accept?",
+  "method": "Process redesign · Exception costing",
+  "axis": "Allowed variance",
+  "unit": "%",
+  "levels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "default": 3,
+  "metrics": [
+    "Review queue",
+    "Missed errors",
+    "Total cost (₹)"
+  ],
+  "how": "Match 10,000 invoices to orders and receipt flags. Always route duplicates and missing receipts to a reviewer. Compare the cost of manual checks with the value of undetected overbilling.",
+  "use": "Accounts payable owns exceptions. Require duplicate blocking and receipt evidence even at the cheapest tolerance. Route unrecognized purchase orders to manual review in a live integration.",
+  "limit": "Reviewers catch every error in the simulation. Variance is relative to purchase order value. Legitimate freight adjustments are noisy and errors can overlap with them.",
+  "featured": false,
+  "finding": "A 3% tolerance minimizes modeled cost at ₹59,386, yet 104 overcharges escape review. Tightening the tolerance to 2% catches 35 more at roughly ₹16,175 in extra total cost."
+}
